@@ -1,0 +1,29 @@
+# Project: PlaySound
+# Makefile created by Dev-C++ 5.4.2
+
+CPP      = g++.exe -D__DEBUG__
+CC       = gcc.exe -D__DEBUG__
+WINDRES  = windres.exe
+OBJ      = main.o
+LINKOBJ  = main.o
+LIBS     = -L"D:/Program Files/Dev-Cpp/MinGW32/lib" -L"D:/openCV/OpenCV2.0/lib" -L"D:/External_Libs/SP++3.0/lib" -L"D:/External_Libs/openGLlib/lib" -L"D:/External_Libs/DerectX/Minimal/Lib/x86" -L"D:/External_Libs/DerectX/DirectShow/Lib" -L"D:/External_Libs/DerectX/DirectDraw/Lib" -L"D:/External_Libs/mysql/lib/opt" -L"D:/External_Libs/matlab/lib/microsoft" -static-libstdc++ -static-libgcc WINMM.LIB  -m32 -g3
+INCS     = -I"D:/Program Files/Dev-Cpp/MinGW32/include" -I"D:/openCV/OpenCV2.0/include" -I"D:/openCV/OpenCV2.0/include/opencv" -I"D:/External_Libs/SP++3.0/include" -I"D:/External_Libs/openGLlib/include" -I"D:/External_Libs/DerectX/Minimal/Include" -I"D:/External_Libs/DerectX/DirectShow/Include" -I"D:/External_Libs/DerectX/DirectDraw/Include" -I"D:/External_Libs/mysql/include" -I"D:/External_Libs/matlab/include"
+CXXINCS  = -I"D:/Program Files/Dev-Cpp/MinGW32/include" -I"D:/openCV/OpenCV2.0/include" -I"D:/openCV/OpenCV2.0/include/opencv" -I"D:/External_Libs/SP++3.0/include" -I"D:/External_Libs/openGLlib/include" -I"D:/External_Libs/DerectX/Minimal/Include" -I"D:/External_Libs/DerectX/DirectShow/Include" -I"D:/External_Libs/DerectX/DirectDraw/Include" -I"D:/External_Libs/mysql/include" -I"D:/External_Libs/matlab/include"
+BIN      = PlaySound.exe
+CXXFLAGS = $(CXXINCS) -m32 -g3
+CFLAGS   = $(INCS) -m32 -g3
+RM       = rm -f
+
+.PHONY: all all-before all-after clean clean-custom
+
+all: all-before $(BIN) all-after
+
+
+clean: clean-custom
+	${RM} $(OBJ) $(BIN)
+
+$(BIN): $(OBJ)
+	$(CPP) $(LINKOBJ) -o $(BIN) $(LIBS)
+
+main.o: main.cpp
+	$(CPP) -c main.cpp -o main.o $(CXXFLAGS)
